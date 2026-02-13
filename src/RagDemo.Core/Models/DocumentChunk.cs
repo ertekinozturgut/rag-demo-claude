@@ -22,6 +22,12 @@ public class DocumentChunk
     [VectorStoreRecordData]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-    [VectorStoreRecordVector(Dimensions: 1536, DistanceFunction.CosineSimilarity)]
+    /// <summary>
+    /// Embedding vektörü. Boyut kullanılan modele göre değişir:
+    /// - nomic-embed-text (Ollama): 768
+    /// - text-embedding-3-small (Azure): 1536
+    /// Gerçek boyut VectorStore:EmbeddingDimension konfigürasyonundan alınır.
+    /// </summary>
+    [VectorStoreRecordVector(Dimensions: 768, DistanceFunction.CosineSimilarity)]
     public ReadOnlyMemory<float> Embedding { get; set; }
 }

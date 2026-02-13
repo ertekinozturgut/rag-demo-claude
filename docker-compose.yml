@@ -33,6 +33,35 @@ services:
     #           count: 1
     #           capabilities: [gpu]
 
+  # RAG Chatbot API (opsiyonel - Docker üzerinde çalıştırmak için)
+  # Kullanım: docker-compose --profile api up -d
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rag-api
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - AiProvider__Type=Ollama
+      - AiProvider__Ollama__Endpoint=http://ollama:11434
+      - VectorStore__QdrantEndpoint=http://qdrant:6334
+      - VectorStore__EmbeddingDimension=768
+      - ChatMemory__StoragePath=/app/chat_sessions
+      - DocumentProcessing__UploadPath=/app/uploads
+    volumes:
+      - api_uploads:/app/uploads
+      - api_sessions:/app/chat_sessions
+    depends_on:
+      - qdrant
+      - ollama
+    restart: unless-stopped
+    profiles:
+      - api
+
 volumes:
   qdrant_data:
   ollama_data:
+  api_uploads:
+  api_sessions:

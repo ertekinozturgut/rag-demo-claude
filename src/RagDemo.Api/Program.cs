@@ -1,3 +1,4 @@
+using RagDemo.Api.Middleware;
 using RagDemo.Core.Interfaces;
 using RagDemo.Infrastructure.Configuration;
 using RagDemo.Infrastructure.Documents;
@@ -46,6 +47,9 @@ var uploadPath = builder.Configuration
 Directory.CreateDirectory(uploadPath);
 
 var app = builder.Build();
+
+// Global exception handling
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 // Vector store başlatma
 using (var scope = app.Services.CreateScope())

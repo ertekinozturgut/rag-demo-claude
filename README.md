@@ -24,7 +24,7 @@ Iframe olarak herhangi bir web sitesine gömülebilen, belge tabanlı RAG (Retri
 │  │  Semantic Kernel (AI Orchestration)            │ │
 │  ├──────────┬──────────────┬──────────────────────┤ │
 │  │ Ollama   │ Azure OpenAI │  Chat Memory         │ │
-│  │ (Local)  │ (Cloud)      │  (In-Memory)         │ │
+│  │ (Local)  │ (Cloud)      │  (File-Based)        │ │
 │  ├──────────┴──────────────┴──────────────────────┤ │
 │  │  Qdrant Vector Store                           │ │
 │  │  (Embedding Storage & Similarity Search)       │ │
@@ -41,7 +41,7 @@ Iframe olarak herhangi bir web sitesine gömülebilen, belge tabanlı RAG (Retri
 | **Local AI** | Ollama (llama3.2, nomic-embed-text) |
 | **Cloud AI** | Azure OpenAI (GPT-4o, text-embedding-3-small) |
 | **Vector DB** | Qdrant (Docker) |
-| **Chat Memory** | In-Memory (genişletilebilir) |
+| **Chat Memory** | Dosya tabanlı kalıcı (JSON) + In-Memory |
 | **Frontend** | Vanilla HTML/CSS/JS (iframe-embeddable) |
 | **Belge İşleme** | PDF, TXT, MD, CSV desteği |
 
@@ -152,6 +152,24 @@ Bu, sayfanın sağ alt köşesinde bir chat baloncuğu oluşturur.
 | `POST` | `/api/documents/upload` | Belge yükle ve indexle |
 | `GET` | `/api/documents/{id}` | Belge detayı |
 | `DELETE` | `/api/documents/{id}` | Belgeyi sil |
+
+### Sistem
+
+| Method | Endpoint | Açıklama |
+|--------|----------|----------|
+| `GET` | `/api/health` | Sistem sağlık durumu (Qdrant, AI provider) |
+
+### Yönetim Paneli
+
+http://localhost:5000/admin.html adresinden belgeleri, oturumları ve sistem durumunu yönetebilirsiniz.
+
+## Docker ile Tam Çalıştırma
+
+Tüm sistemi (API + Qdrant + Ollama) tek komutla Docker'da çalıştırabilirsiniz:
+
+```bash
+docker-compose --profile api up -d
+```
 
 ## Proje Yapısı
 

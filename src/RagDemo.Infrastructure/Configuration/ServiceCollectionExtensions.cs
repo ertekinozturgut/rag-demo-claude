@@ -19,6 +19,7 @@ public static class ServiceCollectionExtensions
         services.Configure<AiProviderOptions>(configuration.GetSection(AiProviderOptions.SectionName));
         services.Configure<VectorStoreOptions>(configuration.GetSection(VectorStoreOptions.SectionName));
         services.Configure<DocumentProcessingOptions>(configuration.GetSection(DocumentProcessingOptions.SectionName));
+        services.Configure<FileBasedChatMemoryOptions>(configuration.GetSection(FileBasedChatMemoryOptions.SectionName));
 
         // AI Provider (Semantic Kernel)
         var aiOptions = configuration.GetSection(AiProviderOptions.SectionName).Get<AiProviderOptions>()
@@ -57,8 +58,16 @@ public static class ServiceCollectionExtensions
         // Services
         services.AddScoped<IAiService, SemanticKernelAiService>();
         services.AddSingleton<IVectorStoreService, QdrantVectorStoreService>();
-        services.AddSingleton<IChatMemoryService, InMemoryChatMemoryService>();
         services.AddSingleton<IDocumentProcessor, DocumentProcessor>();
+
+        // Chat Memory - kalıcı dosya tabanlı hafıza
+        var memoryOptions = configuration.GetSection(FileBasedChatMemoryOptions.SectionName)
+            .Get<FileBasedChatMemoryOptions>() ?? new FileBasedChatMemoryOptions();
+
+        if (memoryOptions.PersistToDisk)
+            services.AddSingleton<IChatMemoryService, FileBasedChatMemoryService>();
+        else
+            services.AddSingleton<IChatMemoryService, InMemoryChatMemoryService>();
 
         return services;
     }
