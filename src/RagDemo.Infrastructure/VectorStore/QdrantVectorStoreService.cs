@@ -21,7 +21,23 @@ public class QdrantVectorStoreService : IVectorStoreService
         _logger = logger;
 
         var uri = new Uri(_options.QdrantEndpoint);
-        _client = new QdrantClient(uri.Host, uri.Port, https: uri.Scheme == "https");
+        var isHttps = uri.Scheme == "https";
+
+        if (!string.IsNullOrEmpty(_options.ApiKey))
+        {
+            // Qdrant Cloud bağlantısı (API key ile)
+            _client = new QdrantClient(
+                uri.Host,
+                port: isHttps ? 6334 : uri.Port,
+                https: isHttps,
+                apiKey: _options.ApiKey);
+            _logger.LogInformation("Qdrant Cloud'a bağlanılıyor: {Host}", uri.Host);
+        }
+        else
+        {
+            // Lokal Qdrant bağlantısı
+            _client = new QdrantClient(uri.Host, uri.Port, https: isHttps);
+        }
     }
 
     public async Task InitializeAsync(CancellationToken cancellationToken = default)

@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: rag-chatbot
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://+:5000
+      - key: AiProvider__Type
+        sync: false
+      - key: AiProvider__AzureOpenAI__Endpoint
+        sync: false
+      - key: AiProvider__AzureOpenAI__ApiKey
+        sync: false
+      - key: AiProvider__AzureOpenAI__ChatDeployment
+        value: gpt-4o
+      - key: AiProvider__AzureOpenAI__EmbeddingDeployment
+        value: text-embedding-3-small
+      - key: VectorStore__QdrantEndpoint
+        sync: false
+      - key: VectorStore__ApiKey
+        sync: false
+      - key: VectorStore__EmbeddingDimension
+        value: "1536"
+      - key: ChatMemory__StoragePath
+        value: /app/chat_sessions
+      - key: DocumentProcessing__UploadPath
+        value: /app/uploads
+    disk:
+      name: rag-data
+      mountPath: /app
+      sizeGB: 1
+    healthCheckPath: /api/health

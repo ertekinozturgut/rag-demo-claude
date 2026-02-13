@@ -1,0 +1,48 @@
+{
+  "name": "rag-chatbot",
+  "description": "RAG Chatbot - .NET + Semantic Kernel + Qdrant",
+  "keywords": ["dotnet", "rag", "chatbot", "semantic-kernel", "qdrant"],
+  "env": {
+    "ASPNETCORE_ENVIRONMENT": {
+      "value": "Production"
+    },
+    "ASPNETCORE_URLS": {
+      "value": "http://+:$PORT"
+    },
+    "AiProvider__Type": {
+      "description": "AI sağlayıcı: AzureOpenAI veya Ollama",
+      "value": "AzureOpenAI",
+      "required": true
+    },
+    "AiProvider__AzureOpenAI__Endpoint": {
+      "description": "Azure OpenAI endpoint URL",
+      "required": true
+    },
+    "AiProvider__AzureOpenAI__ApiKey": {
+      "description": "Azure OpenAI API anahtarı",
+      "required": true
+    },
+    "AiProvider__AzureOpenAI__ChatDeployment": {
+      "description": "Azure OpenAI chat model deployment adı",
+      "value": "gpt-4o"
+    },
+    "AiProvider__AzureOpenAI__EmbeddingDeployment": {
+      "description": "Azure OpenAI embedding model deployment adı",
+      "value": "text-embedding-3-small"
+    },
+    "VectorStore__QdrantEndpoint": {
+      "description": "Qdrant Cloud endpoint (örn: https://xxx.eu-central.aws.cloud.qdrant.io:6333)",
+      "required": true
+    },
+    "VectorStore__ApiKey": {
+      "description": "Qdrant Cloud API anahtarı",
+      "required": true
+    },
+    "VectorStore__EmbeddingDimension": {
+      "description": "Embedding vektör boyutu (Azure: 1536, Ollama nomic: 768)",
+      "value": "1536"
+    }
+  },
+  "buildpacks": [],
+  "stack": "container"
+}

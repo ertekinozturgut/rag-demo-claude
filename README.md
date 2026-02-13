@@ -226,6 +226,65 @@ Ollama ile `nomic-embed-text` kullanıyorsanız `appsettings.json`'da:
 }
 ```
 
+## Cloud'a Deploy Etme
+
+Cloud deploy için **Azure OpenAI** + **Qdrant Cloud** kullanılır (Ollama cloud'da çalışmaz).
+
+### Ön Gereksinimler
+
+1. **Qdrant Cloud** (ücretsiz 1GB): https://cloud.qdrant.io
+   - Cluster oluşturun, URL ve API Key alın
+2. **Azure OpenAI**: https://ai.azure.com
+   - `gpt-4o` ve `text-embedding-3-small` deploy edin
+
+### Railway ile Deploy
+
+```bash
+# 1. Railway CLI kur
+npm install -g @railway/cli
+
+# 2. Giriş yap
+railway login
+
+# 3. Proje oluştur ve deploy et
+railway init
+railway up
+```
+
+Sonra Railway dashboard'tan bu environment variable'ları ayarlayın:
+
+| Değişken | Değer |
+|----------|-------|
+| `AiProvider__Type` | `AzureOpenAI` |
+| `AiProvider__AzureOpenAI__Endpoint` | `https://YOUR-RESOURCE.openai.azure.com/` |
+| `AiProvider__AzureOpenAI__ApiKey` | `your-api-key` |
+| `VectorStore__QdrantEndpoint` | `https://xxx.cloud.qdrant.io:6334` |
+| `VectorStore__ApiKey` | `your-qdrant-api-key` |
+| `VectorStore__EmbeddingDimension` | `1536` |
+
+### Render ile Deploy
+
+1. Render.com'da "New Web Service" oluşturun
+2. GitHub reposunu bağlayın
+3. `render.yaml` otomatik algılanır
+4. Environment variable'ları ayarlayın (yukarıdaki tablo)
+
+### Ortam Değişkenleri Referansı
+
+Tüm ayarlar `__` (çift alt çizgi) ile environment variable olarak geçirilebilir:
+
+```bash
+# Örnek: AI sağlayıcı değiştirme
+AiProvider__Type=AzureOpenAI
+
+# Örnek: Qdrant Cloud
+VectorStore__QdrantEndpoint=https://xxx.cloud.qdrant.io:6334
+VectorStore__ApiKey=your-key
+
+# Örnek: Embedding boyutu
+VectorStore__EmbeddingDimension=1536
+```
+
 ## Swagger
 
 Development modunda Swagger UI kullanılabilir:

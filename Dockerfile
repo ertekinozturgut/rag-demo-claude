@@ -28,7 +28,8 @@ COPY --from=build /app/publish .
 # Dizinleri oluştur
 RUN mkdir -p /app/uploads /app/chat_sessions
 
-ENV ASPNETCORE_URLS=http://+:5000
+# PORT: Railway/Render $PORT ortam değişkenini kullanır, varsayılan 5000
+ENV ASPNETCORE_URLS=http://+:${PORT:-5000}
 ENV ASPNETCORE_ENVIRONMENT=Production
 
 ENTRYPOINT ["dotnet", "RagDemo.Api.dll"]

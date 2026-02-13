@@ -6,5 +6,11 @@ public class VectorStoreOptions
 
     public string QdrantEndpoint { get; set; } = "http://localhost:6334";
     public string CollectionName { get; set; } = "documents";
-    public int EmbeddingDimension { get; set; } = 1536;
+    public int EmbeddingDimension { get; set; } = 768;
+
+    /// <summary>
+    /// Qdrant Cloud API anahtarı. Lokal kullanımda boş bırakılır.
+    /// Qdrant Cloud: https://cloud.qdrant.io
+    /// </summary>
+    public string ApiKey { get; set; } = string.Empty;
 }
