@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Chatbot</title>
+    <link rel="stylesheet" href="/css/chat.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="chat-header-left">
+                <div class="chat-header-avatar">&#129302;</div>
+                <div class="chat-header-info">
+                    <h3>RAG Asistan</h3>
+                    <p>Belgeleriniz hakkında soru sorun</p>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <button class="header-btn" onclick="ChatApp.toggleUploadPanel()" title="Belge Yükle">
+                    &#128206;
+                </button>
+                <button class="header-btn" onclick="ChatApp.newSession()" title="Yeni Sohbet">
+                    &#10010;
+                </button>
+            </div>
+        </div>
+
+        <!-- Document Upload Panel -->
+        <div class="upload-panel" id="uploadPanel">
+            <h4>&#128196; Belge Yönetimi</h4>
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon">&#128228;</div>
+                <p>Dosyayı sürükleyip bırakın veya tıklayın<br>
+                <small>PDF, TXT, MD, CSV desteklenir (maks. 50MB)</small></p>
+                <input type="file" id="fileInput" accept=".pdf,.txt,.md,.csv,.text,.markdown">
+            </div>
+            <div class="document-list" id="documentList"></div>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message" id="welcomeMessage">
+                <h2>&#128075; Merhaba!</h2>
+                <p>
+                    Ben RAG destekli yapay zeka asistanınızım.<br>
+                    Belgelerinizi yükleyin ve içerikleri hakkında sorular sorun.
+                </p>
+                <div class="quick-actions">
+                    <button class="quick-action-btn">Hangi belgeler yüklü?</button>
+                    <button class="quick-action-btn">Nasıl yardımcı olabilirsin?</button>
+                    <button class="quick-action-btn">Belgelerde ne var?</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="message-avatar">&#129302;</div>
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+                <textarea
+                    id="chatInput"
+                    class="chat-input"
+                    placeholder="Mesajınızı yazın..."
+                    rows="1"
+                ></textarea>
+                <button id="sendBtn" class="send-btn" title="Gönder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="chat-footer">
+            RAG Chatbot &mdash; Semantic Kernel + Qdrant
+        </div>
+    </div>
+
+    <script src="/js/chat.js"></script>
+</body>
+</html>
